@@ -2,7 +2,6 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
     android:fillViewport="true"
     android:fitsSystemWindows="true">
@@ -26,13 +25,13 @@
                 android:contentDescription="@null"
                 android:padding="8dp"
                 android:src="@drawable/ic_back"
-                app:tint="@color/text_dark" />
+                android:tint="@color/text_dark" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="@string/history"
+                android:text="History"
                 android:textColor="@color/text_dark"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -90,25 +89,27 @@
             android:orientation="horizontal">
 
             <TextView
-                android:text="@string/seven_days"
+                android:id="@+id/tv7Days"
                 android:layout_width="0dp"
                 android:layout_height="36dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_tab_selected"
                 android:gravity="center"
+                android:text="7 Days"
                 android:textColor="@color/white"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv30Days"
                 android:layout_width="0dp"
                 android:layout_height="36dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_tab_unselected"
                 android:gravity="center"
-                android:text="@string/thirty_days"
+                android:text="30 Days"
                 android:textColor="@color/text_grey"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -128,7 +129,7 @@
                 android:contentDescription="@null"
                 android:padding="6dp"
                 android:src="@drawable/ic_chevron_left"
-                app:tint="@color/text_dark" />
+                android:tint="@color/text_dark" />
 
             <TextView
                 android:id="@+id/tvMonth"
@@ -147,7 +148,7 @@
                 android:contentDescription="@null"
                 android:padding="6dp"
                 android:src="@drawable/ic_chevron_right"
-                app:tint="@color/text_dark" />
+                android:tint="@color/text_dark" />
         </LinearLayout>
 
         <LinearLayout
@@ -156,13 +157,13 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <TextView style="@style/WeekHeader" android:text="@string/mon" />
-            <TextView style="@style/WeekHeader" android:text="@string/tue" />
-            <TextView style="@style/WeekHeader" android:text="@string/wed" />
-            <TextView style="@style/WeekHeader" android:text="@string/thu" />
-            <TextView style="@style/WeekHeader" android:text="@string/fri" />
-            <TextView style="@style/WeekHeader" android:text="@string/sat" />
-            <TextView style="@style/WeekHeader" android:text="@string/sun" />
+            <TextView style="@style/WeekHeader" android:text="Mon" />
+            <TextView style="@style/WeekHeader" android:text="Tue" />
+            <TextView style="@style/WeekHeader" android:text="Wed" />
+            <TextView style="@style/WeekHeader" android:text="Thu" />
+            <TextView style="@style/WeekHeader" android:text="Fri" />
+            <TextView style="@style/WeekHeader" android:text="Sat" />
+            <TextView style="@style/WeekHeader" android:text="Sun" />
         </LinearLayout>
 
         <GridLayout
@@ -188,7 +189,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="@string/done"
+                android:text="Done"
                 android:textColor="@color/text_grey"
                 android:textSize="12sp" />
 
@@ -202,7 +203,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="@string/missed"
+                android:text="Missed"
                 android:textColor="@color/text_grey"
                 android:textSize="12sp" />
         </LinearLayout>
