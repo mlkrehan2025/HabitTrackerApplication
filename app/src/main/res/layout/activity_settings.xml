@@ -2,7 +2,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
@@ -21,7 +20,7 @@
             android:contentDescription="@null"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            app:tint="@color/text_dark" />
+            android:tint="@color/text_dark" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -59,7 +58,7 @@
                     android:contentDescription="@null"
                     android:padding="11dp"
                     android:src="@drawable/ic_person"
-                    app:tint="@color/green_primary" />
+                    android:tint="@color/green_primary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -89,7 +88,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_grey" />
+                    android:tint="@color/text_grey" />
             </LinearLayout>
 
             <!-- Preferences -->
@@ -99,6 +98,38 @@
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_moon"
+                        android:tint="@color/text_grey" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="Dark Mode"
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swDark"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:thumb="@drawable/switch_thumb"
+                        android:track="@drawable/switch_track" />
+                </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
@@ -118,7 +149,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_bell"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -157,7 +188,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_clock"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -181,7 +212,7 @@
                         android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -208,7 +239,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_info"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -224,7 +255,7 @@
                         android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
                 </LinearLayout>
 
                 <View
@@ -245,7 +276,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_info"
-                        app:tint="@color/text_grey" />
+                        android:tint="@color/text_grey" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -282,7 +313,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_logout"
-                    app:tint="@color/red_primary" />
+                    android:tint="@color/red_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
