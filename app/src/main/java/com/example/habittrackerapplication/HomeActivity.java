@@ -25,6 +25,8 @@ public class HomeActivity extends AppCompatActivity {
             {"We are what we repeatedly do.", "Will Durant"},
             {"Don't watch the clock; do what it does. Keep going.", "Sam Levenson"}
     };
+
+    private DatabaseHelper db;
     private LinearLayout habitContainer;
     private TextView tvEmpty, tvProgressText, tvGreeting, tvDate, tvQuote, tvQuoteAuthor;
     private ProgressBar progressToday;
@@ -35,6 +37,7 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        db = new DatabaseHelper(this);
         habitContainer = findViewById(R.id.habitContainer);
         tvEmpty = findViewById(R.id.tvEmpty);
         tvProgressText = findViewById(R.id.tvProgressText);
@@ -44,8 +47,73 @@ public class HomeActivity extends AppCompatActivity {
         tvQuoteAuthor = findViewById(R.id.tvQuoteAuthor);
         progressToday = findViewById(R.id.progressToday);
 
+        UiHelper.setupBottomNav(this, 0);
 
+        findViewById(R.id.ivProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+        findViewById(R.id.btnAddHabit).setOnClickListener(v ->
+                startActivity(new Intent(this, AddHabitActivity.class)));
     }
 
-
+    @Override
+    protected void onResume() {
+        super.onResume();
+        showHeader();
+        loadHabits();
     }
+
+    private void showHeader() {
+        Calendar now = Calendar.getInstance();
+        int hour = now.get(Calendar.HOUR_OF_DAY);
+        String greet = hour < 12 ? "Good Morning" : (hour < 17 ? "Good Afternoon" : "Good Evening");
+        String fullName = new Session(this).getName().trim();
+        String firstName = fullName.isEmpty() ? "" : fullName.split("\\s+")[0];
+        tvGreeting.setText(greet + ", " + firstName + "!");
+        tvDate.setText(new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(now.getTime()));
+
+        String[] q = QUOTES[now.get(Calendar.DAY_OF_YEAR) % QUOTES.length];
+        tvQuote.setText(q[0]);
+        tvQuoteAuthor.setText("— " + q[1]);
+    }
+
+    private void loadHabits() {
+        habitContainer.removeAllViews();
+        List<Habit> habits = db.getAllHabits();
+        totalHabits = habits.size();
+        String today = DatabaseHelper.today();
+        LayoutInflater inflater = LayoutInflater.from(this);
+
+        for (Habit h : habits) {
+            View row = inflater.inflate(R.layout.item_habit, habitContainer, false);
+            ImageView icon = row.findViewById(R.id.ivIcon);
+            TextView name = row.findViewById(R.id.tvName);
+            TextView category = row.findViewById(R.id.tvCategory);
+            CheckBox cb = row.findViewById(R.id.cbDone);
+
+            UiHelper.styleCategoryIcon(icon, h.category);
+            name.setText(h.name);
+            category.setText(h.category);
+            cb.setChecked(db.isChecked(h.id, today));
+            cb.setOnCheckedChangeListener((button, isChecked) -> {
+                db.setChecked(h.id, today, isChecked);
+                updateProgress();
+            });
+            row.setOnClickListener(v -> {
+                Intent i = new Intent(HomeActivity.this, HabitDetailActivity.class);
+                i.putExtra("habit_id", h.id);
+                startActivity(i);
+            });
+            habitContainer.addView(row);
+        }
+
+        tvEmpty.setVisibility(habits.isEmpty() ? View.VISIBLE : View.GONE);
+        updateProgress();
+    }
+
+    private void updateProgress() {
+        int done = db.getCheckedCountOn(DatabaseHelper.today());
+        tvProgressText.setText(done + " of " + totalHabits + " done");
+        progressToday.setMax(Math.max(totalHabits, 1));
+        progressToday.setProgress(done);
+    }
+}
