@@ -1,3 +1,4 @@
+
 package com.example.habittrackerapplication;
 
 import android.content.Intent;
@@ -14,6 +15,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
     private CheckBox cbRemember;
+    private DatabaseHelper db;
     private Session session;
 
     @Override
@@ -21,47 +23,61 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        db = new DatabaseHelper(this);
         session = new Session(this);
+
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         cbRemember = findViewById(R.id.cbRemember);
+
         ImageView ivToggle = findViewById(R.id.ivTogglePassword);
 
-        ivToggle.setOnClickListener(v -> UiHelper.togglePassword(etPassword, ivToggle));
+        ivToggle.setOnClickListener(v ->
+                UiHelper.togglePassword(etPassword, ivToggle));
+
         findViewById(R.id.btnLogin).setOnClickListener(v -> login());
+
         findViewById(R.id.tvSignUp).setOnClickListener(v ->
-                startActivity(new Intent(LoginActivity.this, SignUpActivity.class)));
+                startActivity(new Intent(this, SignUpActivity.class)));
+
         findViewById(R.id.tvForgot).setOnClickListener(v ->
-                Toast.makeText(this, "Password reset is not available in this offline version.",
+                Toast.makeText(this,
+                        "Password reset is not available in this offline version.",
                         Toast.LENGTH_SHORT).show());
     }
 
     private void login() {
+
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString();
 
-        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (email.isEmpty() ||
+                !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError("Enter a valid email");
             return;
         }
+
         if (password.isEmpty()) {
             etPassword.setError("Enter your password");
             return;
         }
-        if (!session.hasAccount()) {
-            Toast.makeText(this, "No account found. Please sign up first.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (!session.checkCredentials(email, password)) {
-            Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+
+        long userId = db.loginUser(email, password);
+
+        if (userId == -1) {
+            Toast.makeText(this, "Incorrect email or password",
+                    Toast.LENGTH_SHORT).show();
             return;
         }
 
+        String name = db.getUserName(userId);
 
-        session.setLoggedIn(cbRemember.isChecked());
+        session.setLoggedIn(userId, name, email);
 
         Intent i = new Intent(this, HomeActivity.class);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
         startActivity(i);
         finish();
     }
