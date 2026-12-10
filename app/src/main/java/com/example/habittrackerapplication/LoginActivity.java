@@ -57,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Remember me checked => session save hota hai, warna agli baar login poochega
+
         session.setLoggedIn(cbRemember.isChecked());
 
         Intent i = new Intent(this, HomeActivity.class);
