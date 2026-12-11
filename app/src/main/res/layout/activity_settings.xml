@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -22,7 +21,7 @@
             android:contentDescription="Back"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/text_dark" />
+            android:textColor="@color/text_dark" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -63,7 +62,7 @@
                     android:contentDescription="Profile picture"
                     android:padding="26dp"
                     android:src="@drawable/ic_person"
-                    android:tint="@color/green_primary" />
+                    android:textColor="@color/green_primary" />
 
                 <!-- User Name -->
                 <TextView
@@ -122,7 +121,7 @@
                         android:contentDescription="About app"
                         android:padding="11dp"
                         android:src="@drawable/ic_info"
-                        android:tint="@color/green_primary" />
+                        android:textColor="@color/green_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -162,7 +161,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="App version"
                         android:src="@drawable/ic_info"
-                        android:tint="@color/text_grey" />
+                        android:textColor="@color/text_grey" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -202,7 +201,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="Logout"
                     android:src="@drawable/ic_logout"
-                    android:tint="@color/red_primary" />
+                    android:textColor="@color/red_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
