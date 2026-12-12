@@ -209,7 +209,7 @@ public class HabitHistoryActivity extends AppCompatActivity {
             boolean inSelectedRange =
                     !date.before(cutoff) && !date.after(today);
 
-            boolean isDone = checkedDates.contains(dateString);
+            boolean isDone = checkedDates.contains(dateString) && inSelectedRange;
 
             boolean isMissed =
                     !isFuture && !isBeforeCreation
